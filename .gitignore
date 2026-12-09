@@ -1,0 +1,7 @@
+.DS_Store
+*.tmp
+~$*
+Laporan_Praktikum_Sister_*
+TUGAS2_SISTER_*
+.continue/
+.agents/

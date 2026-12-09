@@ -1,0 +1,17 @@
+OBJECTID,KODE_BPS,NAMOBJ,WADMKK,LUAS_KM2,POP_2024,KEPADATAN,JML_PKM,TERDUGA_TB,KASUS_L,KASUS_P,KASUS_TBC,KASUS_ANAK,CNR_100K,POS_RATE,KLASTER_ID,KLASTER_LABEL
+3352,33.74.01,Mijen,Kota Semarang,56.52,93088,1646.9,2,1630,63,46,109,53,117.09,6.69,3,Kerawanan Tinggi
+3350,33.74.02,Gunungpati,Kota Semarang,58.27,101577,1743.16,2,1986,43,38,81,23,79.74,4.08,1,Kerawanan Rendah
+3349,33.74.03,Banyumanik,Kota Semarang,29.74,143746,4833.05,4,3085,61,48,109,41,75.83,3.53,1,Kerawanan Rendah
+3347,33.74.04,Gajahmungkur,Kota Semarang,9.34,56334,6029.02,1,978,24,25,49,23,86.98,5.01,1,Kerawanan Rendah
+3345,33.74.05,Semarang Selatan,Kota Semarang,5.95,62018,10429.66,2,1192,29,34,63,13,101.58,5.29,2,Kerawanan Sedang
+3346,33.74.06,Candisari,Kota Semarang,6.4,75442,11793.19,2,1244,32,38,70,11,92.79,5.63,2,Kerawanan Sedang
+3348,33.74.07,Tembalang,Kota Semarang,39.47,201821,5113.34,3,4014,62,61,123,28,60.95,3.06,1,Kerawanan Rendah
+3344,33.74.08,Pedurungan,Kota Semarang,21.11,197468,9354.39,3,3058,75,53,128,28,64.82,4.19,2,Kerawanan Sedang
+3343,33.74.09,Genuk,Kota Semarang,25.98,137356,5287.18,2,2185,58,45,103,31,74.99,4.71,1,Kerawanan Rendah
+3342,33.74.10,Gayamsari,Kota Semarang,6.22,70388,11316.56,1,1052,34,17,51,10,72.46,4.85,2,Kerawanan Sedang
+3341,33.74.11,Semarang Timur,Kota Semarang,5.42,66475,12260.54,3,1737,66,74,140,65,210.61,8.06,3,Kerawanan Tinggi
+3340,33.74.12,Semarang Utara,Kota Semarang,11.39,117865,10345.67,2,2389,52,41,93,15,78.9,3.89,2,Kerawanan Sedang
+3339,33.74.13,Semarang Tengah,Kota Semarang,5.17,55208,10671.14,2,1137,37,34,71,12,128.6,6.24,2,Kerawanan Sedang
+3351,33.74.14,Semarang Barat,Kota Semarang,21.68,149327,6888.85,5,4212,77,84,161,48,107.82,3.82,1,Kerawanan Rendah
+3354,33.74.15,Tugu,Kota Semarang,28.13,34092,1212.15,2,848,24,28,52,10,152.53,6.13,3,Kerawanan Tinggi
+3353,33.74.16,Ngaliyan,Kota Semarang,42.99,146628,3410.93,3,3266,46,42,88,19,60.02,2.69,1,Kerawanan Rendah

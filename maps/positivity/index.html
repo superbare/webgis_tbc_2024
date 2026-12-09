@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Positivity Rate Tuberkulosis (%) Kota Semarang 2024</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root {
+      --ocean: #DCE8EC;
+      --card: #FBF8F1;
+      --ink: #1F231D;
+      --muted: #484F43;
+      --border: #736D5E;
+      --accent: #E6D07A;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--ocean);
+      color: var(--ink);
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+      background: var(--ocean);
+    }
+    a, button { cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .map-status {
+      position: absolute;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #EFE9DA;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .map-status[hidden] { display: none; }
+    .status-box {
+      max-width: 26rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .nav-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .ctrl-btn {
+      background: rgba(251, 248, 241, 0.96);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(31, 35, 29, 0.14);
+      text-align: left;
+    }
+    .ctrl-btn:hover {
+      background: var(--accent);
+    }
+    .ctrl-btn--active {
+      background: var(--accent);
+    }
+    .info-card {
+      background: rgba(251, 248, 241, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      color: var(--ink);
+      min-width: 205px;
+      max-width: 260px;
+      box-shadow: 0 2px 8px rgba(31, 35, 29, 0.14);
+      font-size: 0.8rem;
+      line-height: 1.42;
+    }
+    .info-card h2 {
+      margin: 0 0 0.2rem 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .info-card .metric-main {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0.35rem 0;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #CFC8B6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.15rem 0.55rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .info-grid span:nth-child(odd) { color: var(--muted); }
+    .info-grid span:nth-child(even) { font-weight: 600; text-align: right; }
+    .legend-card {
+      background: rgba(251, 248, 241, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(31, 35, 29, 0.14);
+    }
+    .legend-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      font-size: 0.8rem;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .legend-swatch {
+      width: 15px;
+      height: 12px;
+      border: 1px solid #2C3028;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .leaflet-tooltip.kec-tooltip {
+      background: #FBF8F1;
+      color: #1F231D;
+      border: 1.5px solid #1F231D;
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.78rem;
+      line-height: 1.38;
+      box-shadow: 0 3px 10px rgba(31, 35, 29, 0.2);
+      font-variant-numeric: tabular-nums;
+      max-width: 230px;
+      white-space: normal;
+    }
+    @media (max-width: 640px) {
+      .info-card {
+        display: none;
+      }
+      .legend-card {
+        padding: 0.48rem 0.6rem;
+        font-size: 0.7rem;
+        max-width: 195px;
+      }
+      .legend-title {
+        font-size: 0.73rem;
+      }
+      .ctrl-btn {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.73rem;
+      }
+      .leaflet-tooltip.kec-tooltip {
+        font-size: 0.73rem;
+        max-width: 195px;
+        padding: 0.38rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="mapStatus" class="map-status" role="status" aria-live="polite">
+    <div class="status-box">
+      <strong id="statusTitle">Memuat Peta Indonesia &amp; Layer Kota Semarang 2024...</strong>
+      <p id="statusDesc" style="margin:0.4rem 0 0;color:#484F43;font-size:0.88rem;">Menyiapkan peta dasar OpenStreetMap Indonesia dan poligon 16 kecamatan.</p>
+    </div>
+  </div>
+  <main id="map" aria-label="Peta Positivity Rate Tuberkulosis (%) Kota Semarang 2024"></main>
+
+  <script src="../semarang_2024_data.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      var CFG = {"slug": "positivity", "title": "Peta Positivity Rate Tuberkulosis (%) Kota Semarang 2024", "field": "POS_RATE", "unit": "% kasus dari terduga", "short_label": "Positivity Rate", "breaks": [2.69, 3.06, 4.19, 5.63, 6.69, 8.06], "colors": ["#F6EFE0", "#E6CA90", "#CE984F", "#A85E28", "#6E3012"], "source_note": "Dinkes Kota Semarang 2024 (Tabel 56: Kasus / Terduga TBC Puskesmas)"};
+      var IDN_OUTLINE = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Sumatera"}, "geometry": {"type": "Polygon", "coordinates": [[[95.3, 5.6], [97.5, 5.2], [99.8, 3.0], [101.5, 1.2], [103.6, 0.5], [104.8, -1.5], [105.9, -3.2], [105.8, -5.9], [104.5, -5.9], [102.2, -3.8], [100.3, -1.0], [98.5, 1.6], [96.2, 4.1], [95.3, 5.6]]]}}, {"type": "Feature", "properties": {"name": "Jawa"}, "geometry": {"type": "Polygon", "coordinates": [[[105.2, -6.0], [106.8, -6.0], [108.5, -6.4], [110.0, -6.9], [110.45, -6.95], [111.5, -6.7], [112.8, -6.9], [114.4, -7.8], [114.4, -8.6], [112.5, -8.4], [110.5, -8.0], [108.5, -7.7], [106.4, -7.4], [105.2, -6.8], [105.2, -6.0]]]}}, {"type": "Feature", "properties": {"name": "Kalimantan"}, "geometry": {"type": "Polygon", "coordinates": [[[108.9, 1.2], [110.5, 1.8], [112.0, 3.2], [115.5, 4.3], [117.8, 4.2], [118.9, 1.1], [117.0, -1.5], [116.1, -3.7], [114.4, -4.1], [111.8, -3.5], [110.1, -2.8], [109.2, -0.5], [108.9, 1.2]]]}}, {"type": "Feature", "properties": {"name": "Sulawesi"}, "geometry": {"type": "Polygon", "coordinates": [[[118.8, -3.5], [119.4, -1.0], [120.2, 0.8], [122.5, 1.0], [125.1, 1.6], [124.8, 0.5], [121.5, 0.2], [120.8, -1.4], [122.9, -2.5], [123.1, -4.5], [121.6, -5.4], [120.4, -5.6], [119.4, -5.5], [118.8, -3.5]]]}}, {"type": "Feature", "properties": {"name": "Bali & Nusa Tenggara"}, "geometry": {"type": "Polygon", "coordinates": [[[114.5, -8.1], [117.5, -8.3], [121.0, -8.3], [124.5, -8.3], [125.0, -9.5], [120.0, -9.2], [115.0, -8.8], [114.5, -8.1]]]}}, {"type": "Feature", "properties": {"name": "Maluku & Papua"}, "geometry": {"type": "Polygon", "coordinates": [[[130.5, -0.8], [132.5, -0.5], [135.0, -2.5], [138.0, -2.2], [141.0, -2.6], [141.0, -9.0], [138.0, -8.4], [135.5, -4.8], [132.5, -4.0], [130.5, -1.8], [130.5, -0.8]]]}}]};
+      var statusEl = document.getElementById("mapStatus");
+      var statusTitle = document.getElementById("statusTitle");
+      var statusDesc = document.getElementById("statusDesc");
+
+      function fmtNum(n, dec) {
+        return Number(n).toLocaleString("id-ID", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      if (!window.SEMARANG_TBC_2024 || !window.SEMARANG_TBC_2024.features) {
+        statusTitle.textContent = "Data geometri kecamatan tidak ditemukan";
+        statusDesc.textContent = "Pastikan berkas maps/semarang_2024_data.js tersedia di direktori peta.";
+        return;
+      }
+      if (typeof L === "undefined") {
+        statusTitle.textContent = "Pustaka peta Leaflet gagal dimuat";
+        statusDesc.textContent = "Periksa koneksi jaringan, lalu muat ulang halaman.";
+        return;
+      }
+
+      statusEl.hidden = true;
+
+      /* Bounded to Indonesia Archipelago [-12.5, 94.0] to [7.5, 142.0] */
+      var indonesiaBounds = L.latLngBounds(L.latLng(-11.5, 94.5), L.latLng(6.5, 141.5));
+
+      var map = L.map("map", {
+        zoomControl: true,
+        scrollWheelZoom: false,
+        minZoom: 4,
+        maxZoom: 18,
+        maxBounds: indonesiaBounds.pad(0.15)
+      });
+
+      /* Offline-safe vector silhouette of Indonesia islands underneath tiles */
+      L.geoJSON(IDN_OUTLINE, {
+        interactive: false,
+        style: {
+          fillColor: "#EAE4D3",
+          weight: 1,
+          color: "#8F8877",
+          fillOpacity: 0.55
+        }
+      }).addTo(map);
+
+      /* 100% Free OpenStreetMap Standard Tile Layer (Zero API Key, Full Indonesia Map) */
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a> Indonesia | " + CFG.source_note,
+        maxZoom: 19
+      }).addTo(map);
+
+      L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
+
+      function getColor(val) {
+        var b = CFG.breaks;
+        var c = CFG.colors;
+        if (val <= b[1]) return c[0];
+        if (val <= b[2]) return c[1];
+        if (val <= b[3]) return c[2];
+        if (val <= b[4]) return c[3];
+        return c[4];
+      }
+
+      function baseStyle(feature) {
+        var val = feature.properties[CFG.field];
+        return {
+          fillColor: getColor(val),
+          weight: 1.4,
+          opacity: 1,
+          color: "#1F231D",
+          fillOpacity: 0.84
+        };
+      }
+
+      var infoCtrl = L.control({ position: "topright" });
+      infoCtrl.onAdd = function () {
+        this._div = L.DomUtil.create("div", "info-card");
+        this.update(null);
+        return this._div;
+      };
+      infoCtrl.update = function (props) {
+        if (!props) {
+          this._div.innerHTML =
+            "<h2>" + CFG.short_label + " (2024)</h2>" +
+            "<div style='color:#484F43;'>Sentuh atau arahkan kursor ke kecamatan di dalam peta Kota Semarang, Jawa Tengah.</div>";
+          return;
+        }
+        var mainVal = CFG.field === "KEPADATAN" ? fmtNum(props.KEPADATAN, 2)
+          : (CFG.field === "CNR_100K" ? fmtNum(props.CNR_100K, 2) : fmtNum(props.POS_RATE, 2));
+        this._div.innerHTML =
+          "<h2>Kec. " + props.NAMOBJ + "</h2>" +
+          "<div class='metric-main'>" + mainVal + " <span style='font-size:0.76rem;font-weight:500;color:#484F43;'>" + CFG.unit + "</span></div>" +
+          "<div class='info-grid'>" +
+            "<span>Penduduk 2024</span><span>" + fmtNum(props.POP_2024, 0) + " jiwa</span>" +
+            "<span>Luas wilayah</span><span>" + fmtNum(props.LUAS_KM2, 2) + " km²</span>" +
+            "<span>Kepadatan</span><span>" + fmtNum(props.KEPADATAN, 2) + " /km²</span>" +
+            "<span>Terduga TBC</span><span>" + fmtNum(props.TERDUGA_TB, 0) + " orang</span>" +
+            "<span>Kasus Puskesmas</span><span>" + fmtNum(props.KASUS_TBC, 0) + " kasus</span>" +
+            "<span>CNR TBC</span><span>" + fmtNum(props.CNR_100K, 2) + " /100k</span>" +
+            "<span>Positivity Rate</span><span>" + fmtNum(props.POS_RATE, 2) + "%</span>" +
+          "</div>";
+      };
+      infoCtrl.addTo(map);
+
+      var geoLayer;
+      var activeLayer = null;
+
+      function closeAllOtherTooltips(exceptLayer) {
+        if (!geoLayer) return;
+        geoLayer.eachLayer(function (ly) {
+          if (ly !== exceptLayer) {
+            ly.closeTooltip();
+            geoLayer.resetStyle(ly);
+          }
+        });
+      }
+
+      function highlightFeature(l) {
+        closeAllOtherTooltips(l);
+        activeLayer = l;
+        l.setStyle({
+          weight: 2.8,
+          color: "#1F231D",
+          fillOpacity: 0.94
+        });
+        if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+          l.bringToFront();
+        }
+        infoCtrl.update(l.feature.properties);
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "WEBGIS_DISTRICT_FOCUS",
+            mapSlug: CFG.slug,
+            district: l.feature.properties
+          }, "*");
+        }
+      }
+
+      function resetHighlight(l) {
+        geoLayer.resetStyle(l);
+        l.closeTooltip();
+        if (activeLayer === l) activeLayer = null;
+        infoCtrl.update(null);
+      }
+
+      geoLayer = L.geoJSON(window.SEMARANG_TBC_2024, {
+        style: baseStyle,
+        onEachFeature: function (feature, layer) {
+          var p = feature.properties;
+          var mainVal = CFG.field === "KEPADATAN" ? fmtNum(p.KEPADATAN, 2)
+            : (CFG.field === "CNR_100K" ? fmtNum(p.CNR_100K, 2) : fmtNum(p.POS_RATE, 2));
+          var tipHtml =
+            "<strong>Kec. " + p.NAMOBJ + "</strong><br>" +
+            CFG.short_label + ": <strong>" + mainVal + " " + CFG.unit + "</strong><br>" +
+            "Kasus: " + fmtNum(p.KASUS_TBC, 0) + " / " + fmtNum(p.TERDUGA_TB, 0) + " terduga<br>" +
+            "Penduduk: " + fmtNum(p.POP_2024, 0) + " (" + p.KLASTER_LABEL.replace("Kerawanan ", "Klaster ") + ")";
+          layer.bindTooltip(tipHtml, {
+            sticky: false,
+            direction: "top",
+            offset: [0, -6],
+            className: "kec-tooltip"
+          });
+          layer.on({
+            mouseover: function (e) {
+              highlightFeature(e.target);
+              e.target.openTooltip();
+            },
+            mouseout: function (e) {
+              resetHighlight(e.target);
+            },
+            click: function (e) {
+              L.DomEvent.stopPropagation(e);
+              highlightFeature(e.target);
+              e.target.openTooltip();
+            }
+          });
+        }
+      }).addTo(map);
+
+      /* Pin marker visible when zoomed out to whole Indonesia */
+      var semarangCenter = geoLayer.getBounds().getCenter();
+      var cityPin = L.circleMarker(semarangCenter, {
+        radius: 7,
+        fillColor: "#8F2D1E",
+        color: "#FBF8F1",
+        weight: 2,
+        fillOpacity: 0.95
+      }).bindTooltip("<strong>Lokasi Studi: Kota Semarang, Jawa Tengah</strong><br>Klik Fokus Kota Semarang untuk memperbesar 16 kecamatan.", {
+        direction: "top",
+        className: "kec-tooltip"
+      });
+
+      map.on("zoomend", function () {
+        if (map.getZoom() <= 8) {
+          if (!map.hasLayer(cityPin)) cityPin.addTo(map);
+        } else {
+          if (map.hasLayer(cityPin)) map.removeLayer(cityPin);
+        }
+      });
+
+      map.on("click", function () {
+        closeAllOtherTooltips(null);
+        infoCtrl.update(null);
+      });
+
+      var smgBounds = geoLayer.getBounds();
+      map.fitBounds(smgBounds, { padding: [20, 20] });
+
+      /* Navigation Controls: Fokus Kota Semarang vs Lihat di Peta Indonesia */
+      var navCtrl = L.control({ position: "topleft" });
+      navCtrl.onAdd = function () {
+        var wrap = L.DomUtil.create("div", "nav-btn-group");
+        var btnSmg = L.DomUtil.create("button", "ctrl-btn ctrl-btn--active", wrap);
+        btnSmg.type = "button";
+        btnSmg.textContent = "Fokus Kota Semarang";
+        btnSmg.setAttribute("aria-label", "Perbesar tampilan ke 16 kecamatan Kota Semarang");
+
+        var btnIdn = L.DomUtil.create("button", "ctrl-btn", wrap);
+        btnIdn.type = "button";
+        btnIdn.textContent = "Lihat Peta Indonesia";
+        btnIdn.setAttribute("aria-label", "Perkecil tampilan untuk melihat posisi Kota Semarang di dalam Peta Indonesia");
+
+        L.DomEvent.disableClickPropagation(wrap);
+
+        btnSmg.addEventListener("click", function () {
+          closeAllOtherTooltips(null);
+          map.fitBounds(smgBounds, { padding: [20, 20] });
+          btnSmg.classList.add("ctrl-btn--active");
+          btnIdn.classList.remove("ctrl-btn--active");
+        });
+
+        btnIdn.addEventListener("click", function () {
+          closeAllOtherTooltips(null);
+          map.fitBounds(indonesiaBounds, { padding: [12, 12] });
+          btnIdn.classList.add("ctrl-btn--active");
+          btnSmg.classList.remove("ctrl-btn--active");
+          setTimeout(function () { cityPin.openTooltip(); }, 350);
+        });
+
+        return wrap;
+      };
+      navCtrl.addTo(map);
+
+      var legendCtrl = L.control({ position: "bottomright" });
+      legendCtrl.onAdd = function () {
+        var div = L.DomUtil.create("div", "legend-card");
+        var b = CFG.breaks;
+        var dec = CFG.field === "KEPADATAN" ? 0 : 2;
+        var html = "<div class='legend-title'>Natural Breaks (" + CFG.unit + ")</div>";
+        for (var i = 0; i < 5; i++) {
+          var low = i === 0 ? fmtNum(b[0], dec) : fmtNum(b[i] + (dec === 0 ? 1 : 0.01), dec);
+          var high = fmtNum(b[i + 1], dec);
+          html +=
+            "<div class='legend-row'>" +
+              "<span class='legend-swatch' style='background:" + CFG.colors[i] + "'></span>" +
+              "<span>" + low + " s.d. " + high + "</span>" +
+            "</div>";
+        }
+        div.innerHTML = html;
+        return div;
+      };
+      legendCtrl.addTo(map);
+    })();
+  </script>
+</body>
+</html>

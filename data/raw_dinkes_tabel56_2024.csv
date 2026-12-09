@@ -1,0 +1,46 @@
+NO,KECAMATAN_TABEL,NAMOBJ,FASYANKES,JENIS_FASYANKES,TERDUGA_TBC,KASUS_L,KASUS_P,KASUS_TOTAL,KASUS_ANAK_0_14
+1,Smg Tengah,Semarang Tengah,Poncol,Puskesmas,662,24,24,48,10
+2,Smg Tengah,Semarang Tengah,Miroto,Puskesmas,475,13,10,23,2
+3,Smg Utara,Semarang Utara,Bandarharjo,Puskesmas,1105,31,27,58,2
+4,Smg Utara,Semarang Utara,Bulu Lor,Puskesmas,1284,21,14,35,13
+5,Smg Timur,Semarang Timur,Halmahera,Puskesmas,627,13,16,29,6
+6,Smg Timur,Semarang Timur,Bugangan,Puskesmas,521,28,24,52,34
+7,Smg Timur,Semarang Timur,Karangdoro,Puskesmas,589,25,34,59,25
+8,Smg Selatan,Semarang Selatan,Pandanaran,Puskesmas,681,19,17,36,5
+9,Smg Selatan,Semarang Selatan,Lamper Tengah,Puskesmas,511,10,17,27,8
+10,Smg Barat,Semarang Barat,Karangayu,Puskesmas,683,12,10,22,4
+11,Smg Barat,Semarang Barat,Lebdosari,Puskesmas,717,14,20,34,4
+12,Smg Barat,Semarang Barat,Manyaran,Puskesmas,1486,21,20,41,15
+13,Smg Barat,Semarang Barat,Krobokan,Puskesmas,649,16,14,30,6
+14,Smg Barat,Semarang Barat,Ngemplak Simongan,Puskesmas,677,14,20,34,19
+15,Gayamsari,Gayamsari,Gayamsari,Puskesmas,1052,34,17,51,10
+16,Candisari,Candisari,Candilama,Puskesmas,640,12,17,29,2
+17,Candisari,Candisari,Kagok,Puskesmas,604,20,21,41,9
+18,Gajahmungkur,Gajahmungkur,Pegandan,Puskesmas,978,24,25,49,23
+19,Genuk,Genuk,Genuk,Puskesmas,766,19,16,35,12
+20,Genuk,Genuk,Bangetayu,Puskesmas,1419,39,29,68,19
+21,Pedurungan,Pedurungan,Tlogosari Kulon,Puskesmas,1531,33,26,59,9
+22,Pedurungan,Pedurungan,Tlogosari Wetan,Puskesmas,1109,33,18,51,11
+23,Pedurungan,Pedurungan,Plamongan Sari,Puskesmas,418,9,9,18,8
+24,Tembalang,Tembalang,Kedungmundu,Puskesmas,1765,46,37,83,11
+25,Tembalang,Tembalang,Rowosari,Puskesmas,1235,14,16,30,10
+26,Tembalang,Tembalang,Bulusan,Puskesmas,1014,2,8,10,7
+27,Banyumanik,Banyumanik,Ngesrep,Puskesmas,825,16,14,30,7
+28,Banyumanik,Banyumanik,Padangsari,Puskesmas,598,18,11,29,10
+29,Banyumanik,Banyumanik,Srondol,Puskesmas,999,16,12,28,10
+30,Banyumanik,Banyumanik,Pudak Payung,Puskesmas,663,11,11,22,14
+31,Gunungpati,Gunungpati,Gunungpati,Puskesmas,1265,14,14,28,3
+32,Gunungpati,Gunungpati,Sekaran,Puskesmas,721,29,24,53,20
+33,Mijen,Mijen,Mijen,Puskesmas,1304,53,37,90,46
+34,Mijen,Mijen,Karangmalang,Puskesmas,326,10,9,19,7
+35,Ngaliyan,Ngaliyan,Tambakaji,Puskesmas,1286,10,12,22,10
+36,Ngaliyan,Ngaliyan,Purwoyoso,Puskesmas,785,20,15,35,8
+37,Ngaliyan,Ngaliyan,Ngaliyan,Puskesmas,1195,16,15,31,1
+38,Tugu,Tugu,Mangkang,Puskesmas,418,18,13,31,6
+39,Tugu,Tugu,Karanganyar,Puskesmas,430,6,15,21,4
+40,-,Non-Kecamatan (Kota),Rumah Sakit Pemerintah,Fasyankes Lainnya,6044,1406,1103,2509,600
+41,-,Non-Kecamatan (Kota),Rumah Sakit Swasta,Fasyankes Lainnya,4413,1163,962,2125,571
+42,-,Non-Kecamatan (Kota),BBKPM/BKPM/BP4,Fasyankes Lainnya,1500,289,257,546,273
+43,-,Non-Kecamatan (Kota),Klinik,Fasyankes Lainnya,922,64,52,116,5
+44,-,Non-Kecamatan (Kota),Dokter Praktik Mandiri,Fasyankes Lainnya,175,6,9,15,3
+45,-,Non-Kecamatan (Kota),Lapas/Rutan,Fasyankes Lainnya,101,3,0,3,0
