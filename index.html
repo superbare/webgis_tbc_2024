@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portal WebGIS pemetaan dan analisis korelasi spasial kepadatan penduduk terhadap kerawanan Tuberkulosis (TBC) di 16 kecamatan Kota Semarang tahun 2024.">
-  <title>Atlas Spasial TBC &amp; Kepadatan Penduduk Kota Semarang 2024 | WebGIS UPGRIS</title>
+  <title>Atlas Spasial TBC &amp; Kepadatan Penduduk Kota Semarang 2024 | WebGIS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -63,7 +63,7 @@
     <!-- 01. BERANDA -->
     <section id="beranda" class="hero-section">
       <div class="container">
-        <div class="hero-top">
+        <div class="hero-top hero-top--single">
           <div>
             <h1>Pemetaan dan Analisis Korelasi Spasial Kepadatan Penduduk terhadap Kerawanan Tuberkulosis di Kota Semarang Berbasis WebGIS</h1>
             <p class="hero-lead">
@@ -75,20 +75,20 @@
             </div>
           </div>
 
-          <aside class="hero-meta-ledger tabular" aria-label="Ringkasan angka resmi Kota Semarang 2024">
-            <div class="ledger-item">
+          <aside class="hero-stat-strip tabular" aria-label="Ringkasan angka resmi Kota Semarang 2024">
+            <div class="strip-metric">
               <span class="ledger-val">1.708.833</span>
               <span class="ledger-lbl">Penduduk 2024 (BPS Tabel 3.1.1)</span>
             </div>
-            <div class="ledger-item">
+            <div class="strip-metric">
               <span class="ledger-val">373,78 km²</span>
               <span class="ledger-lbl">Luas 16 kecamatan (BPS Tabel 1.1.1)</span>
             </div>
-            <div class="ledger-item">
+            <div class="strip-metric">
               <span class="ledger-val">1.491 / 6.805</span>
               <span class="ledger-lbl">Kasus TBC Puskesmas / Total Kota</span>
             </div>
-            <div class="ledger-item">
+            <div class="strip-metric">
               <span class="ledger-val">r = +0,1828</span>
               <span class="ledger-lbl">Korelasi Pearson Kepadatan vs CNR</span>
             </div>
@@ -158,46 +158,55 @@
         </div>
 
         <div class="bg-layout">
-          <div class="prose-panel">
-            <p>
-              Sepanjang tahun 2024, Dinas Kesehatan Kota Semarang mencatat <strong>47.168 orang terduga TBC</strong> yang memperoleh pelayanan sesuai standar dan menemukan <strong>6.805 kasus TBC terkonfirmasi</strong> (3.714 laki-laki dan 3.091 perempuan, termasuk 1.882 kasus anak usia 0 sampai 14 tahun). Capaian penemuan kasus (<em>Case Detection Rate</em>) kota mencapai <strong>103,7%</strong> dari estimasi insiden 6.564 kasus.
-            </p>
-            <p>
-              Meskipun penemuan kasus melampaui target, angka keberhasilan pengobatan (<em>Success Rate</em>) tahun 2024 tercatat sebesar <strong>81,5%</strong> (turun dari 86,0% pada 2023 dan masih berada di bawah target nasional 90%), disertai 332 kematian selama masa pengobatan (5,3%). Kondisi ini menuntut pemetaan berbasis wilayah kerja fasilitas kesehatan tingkat pertama agar intervensi pelacakan kontak lebih terarah.
-            </p>
-            <p style="margin-bottom:0;">
-              Secara klasik, penularan <em>Mycobacterium tuberculosis</em> melalui aerosol diasumsikan berbanding lurus dengan kepadatan penduduk. Akan tetapi, pada wilayah perkotaan yang memiliki kawasan industri pinggiran dan jaringan rumah sakit rujukan terpusat, asumsi linier tersebut sering menyimpang dan perlu diverifikasi secara spasial maupun statistik di tingkat kecamatan.
-            </p>
+          <div class="prose-block">
+            <div class="prose-point">
+              <h3>Beban Kasus Terkonfirmasi 2024</h3>
+              <p>
+                Dinas Kesehatan Kota Semarang mencatat <strong>47.168 orang terduga TBC</strong> sepanjang tahun 2024 dengan temuan <strong>6.805 kasus terkonfirmasi</strong> (3.714 laki-laki, 3.091 perempuan, dan 1.882 kasus anak usia 0–14 tahun), mencapai angka penemuan kasus (<em>Case Detection Rate</em>) kota sebesar <strong>103,7%</strong> dari estimasi insiden 6.564 kasus.
+              </p>
+            </div>
+            <div class="prose-point">
+              <h3>Kesenjangan Keberhasilan Pengobatan</h3>
+              <p>
+                Meskipun penemuan kasus tinggi, angka keberhasilan pengobatan (<em>Success Rate</em>) tercatat sebesar <strong>81,5%</strong>—menurun dibanding tahun 2023 (86,0%) dan berada di bawah target nasional 90%—disertai 332 kematian selama pengobatan (5,3%), sehingga pelacakan kontak berbasis wilayah Puskesmas menjadi krusial.
+              </p>
+            </div>
+            <div class="prose-point">
+              <h3>Mengapa Asumsi Kepadatan Perlu Diuji</h3>
+              <p>
+                Penularan <em>Mycobacterium tuberculosis</em> secara klasik dikaitkan dengan kepadatan penduduk, namun adanya zona industri pinggiran dengan lahan luas serta fasilitas rujukan yang terpusat di tengah kota membuat hubungan linier tersebut sering menyimpang dan perlu diverifikasi di tingkat kecamatan.
+              </p>
+            </div>
           </div>
 
-          <div class="facility-panel tabular">
-            <h3>Proporsi Pencatatan Kasus TBC Kota Semarang 2024</h3>
-            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">
-              Pemisahan antara kasus yang teragregasi per kecamatan (39 Puskesmas) dan kasus fasilitas rujukan lintas wilayah (RS, BBKPM, Klinik, DPM, Lapas) sesuai Tabel 56:
+          <aside class="facility-summary tabular" aria-label="Proporsi pencatatan kasus TBC 2024">
+            <h3>Proporsi Pencatatan Kasus 2024</h3>
+            <p class="facility-note">
+              Pemisahan antara kasus berdomisili Puskesmas tingkat kecamatan dan fasilitas rujukan lintas wilayah (Tabel 56 &amp; Tabel 57):
             </p>
             <div class="prop-bar" role="img" aria-label="21,9 persen kasus tercatat di 39 Puskesmas dan 78,1 persen tercatat di Rumah Sakit serta fasilitas kesehatan lainnya">
               <div class="prop-seg-pkm">21,9%</div>
               <div class="prop-seg-rs">78,1% RS &amp; Fasyankes Lain</div>
             </div>
-            <ul class="key-facts-list">
-              <li>
-                <span>39 Puskesmas (terpetakan di 16 kecamatan)</span>
-                <strong>1.491 kasus (34.013 terduga)</strong>
-              </li>
-              <li>
-                <span>Rumah Sakit Pemerintah &amp; Swasta</span>
-                <strong>4.634 kasus (10.457 terduga)</strong>
-              </li>
-              <li>
-                <span>BBKPM, Klinik, DPM, dan Lapas/Rutan</span>
-                <strong>680 kasus (2.698 terduga)</strong>
-              </li>
-              <li>
-                <span>Angka Keberhasilan Pengobatan (Tabel 57)</span>
-                <strong>81,5% (Target Nasional 90%)</strong>
-              </li>
-            </ul>
-          </div>
+            <div class="facility-metrics">
+              <div class="facility-metric-item">
+                <span class="metric-figure">1.491 kasus</span>
+                <span class="metric-caption">39 Puskesmas di 16 kecamatan (dari 34.013 terduga)</span>
+              </div>
+              <div class="facility-metric-item">
+                <span class="metric-figure">4.634 kasus</span>
+                <span class="metric-caption">Rumah Sakit Pemerintah &amp; Swasta (dari 10.457 terduga)</span>
+              </div>
+              <div class="facility-metric-item">
+                <span class="metric-figure">680 kasus</span>
+                <span class="metric-caption">BBKPM, Klinik, DPM, dan Lapas/Rutan (dari 2.698 terduga)</span>
+              </div>
+              <div class="facility-metric-item facility-metric-item--highlight">
+                <span class="metric-figure">81,5%</span>
+                <span class="metric-caption">Success Rate Kota Semarang 2024 (Target Nasional 90%)</span>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -286,16 +295,16 @@
           <h2>Hasil Pengujian Korelasi Spasial dan Pengelompokan Kerawanan</h2>
         </div>
 
-        <div class="analysis-grid">
-          <div class="scatter-card">
+        <div class="analysis-flow">
+          <div class="scatter-card scatter-card--wide">
             <div class="scatter-header">
               <div>
                 <h3 id="scatterTitle">Diagram Pencar: Kepadatan Penduduk vs CNR TBC</h3>
-                <p style="font-size:0.85rem;color:var(--ink-muted);margin:0.25rem 0 0;">
-                  Klik atau fokuskan titik kecamatan menggunakan tombol <code>Tab</code> untuk membaca nilai persisnya.
+                <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.25rem 0 0;">
+                  Klik atau fokuskan titik kecamatan menggunakan tombol <code>Tab</code> untuk memeriksa nilai kepadatan dan indikator TBC secara persis.
                 </p>
               </div>
-              <div class="field-group" style="min-width:210px;">
+              <div class="field-group" style="min-width:220px;">
                 <label for="scatterYSelect">Variabel Sumbu Y</label>
                 <select id="scatterYSelect" class="input-control">
                   <option value="CNR_100K">CNR TBC (per 100.000 jiwa)</option>
@@ -305,7 +314,7 @@
               </div>
             </div>
 
-            <div class="scatter-svg-wrap">
+            <div class="scatter-svg-wrap scatter-svg-wrap--wide">
               <svg id="scatterSvg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Diagram pencar hubungan kepadatan penduduk dan indikator TBC 16 kecamatan"></svg>
             </div>
 
@@ -316,60 +325,52 @@
             <div class="stat-summary-strip tabular" id="corrSummaryBoxes"></div>
           </div>
 
-          <div class="cluster-stack">
-            <div class="cluster-panel cluster-panel--featured">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-                <h3>Klaster 3: Kerawanan Tinggi (3 Kecamatan)</h3>
-                <span class="cluster-tag cluster-tag--high">Prioritas Utama</span>
-              </div>
-              <p style="font-size:0.88rem;margin-bottom:0.55rem;">
-                <strong>Anggota:</strong> Semarang Timur, Tugu, dan Mijen.
-              </p>
-              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">
-                Rata-rata CNR mencapai <strong>160,08 /100.000</strong> dengan Positivity Rate <strong>6,96%</strong>. Klaster ini menjelaskan mengapa korelasi linier se-kota melemah: Semarang Timur mewakili kawasan padat inti kota (12.260,54 jiwa/km²), sedangkan Tugu (1.212,15 jiwa/km²) dan Mijen (1.646,90 jiwa/km²) memiliki lahan tambak/pertanian luas yang menurunkan angka kepadatan rata-rata namun memuat kantong permukiman pekerja industri dengan beban kasus Puskesmas tinggi.
+          <div class="cluster-trio-wrap">
+            <div class="cluster-trio-head">
+              <h3>Tipologi 3 Klaster Kerawanan (K-Means, k = 3)</h3>
+              <p class="cluster-silhouette tabular">
+                Evaluasi Silhouette Score: k = 2 (0,4124) · <strong>k = 3 dipilih (0,3416)</strong> · k = 4 (0,3988) · k = 5 (0,3360)
               </p>
             </div>
 
-            <div class="cluster-panel">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-                <h3>Klaster 2: Kerawanan Sedang (6 Kecamatan)</h3>
-                <span class="cluster-tag cluster-tag--mid">Koridor Padat Inti Kota</span>
-              </div>
-              <p style="font-size:0.88rem;margin-bottom:0.55rem;">
-                <strong>Anggota:</strong> Semarang Selatan, Candisari, Pedurungan, Gayamsari, Semarang Utara, dan Semarang Tengah.
-              </p>
-              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">
-                Rata-rata kepadatan sangat tinggi (<strong>10.651,8 jiwa/km²</strong>) dengan CNR menengah (<strong>89,86 /100.000</strong>) dan Positivity Rate <strong>5,02%</strong>. Penduduk di zona ini memiliki akses dekat ke RS Pemerintah/Swasta dan BBKPM sehingga sebagian besar kasus berobat langsung ke fasilitas rujukan.
-              </p>
-            </div>
+            <div class="cluster-trio">
+              <article class="cluster-col cluster-col--high">
+                <div class="cluster-col-top">
+                  <h4>Klaster 3: Kerawanan Tinggi</h4>
+                  <span class="cluster-tag cluster-tag--high">3 Kecamatan · Prioritas Utama</span>
+                </div>
+                <p class="cluster-members"><strong>Wilayah:</strong> Semarang Timur, Tugu, Mijen</p>
+                <p class="cluster-metrics tabular">Rata-rata CNR <strong>160,08 /100k</strong> · Positivity Rate <strong>6,96%</strong></p>
+                <p class="cluster-desc">
+                  Memuat zona padat inti kota (Semarang Timur) sekaligus kantong permukiman industri di Tugu dan Mijen yang menurunkan korelasi linier tingkat kota.
+                </p>
+              </article>
 
-            <div class="cluster-panel">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-                <h3>Klaster 1: Kerawanan Rendah (7 Kecamatan)</h3>
-                <span class="cluster-tag cluster-tag--low">Skrining Luas, Rasio Terkendali</span>
-              </div>
-              <p style="font-size:0.88rem;margin-bottom:0.55rem;">
-                <strong>Anggota:</strong> Gunungpati, Banyumanik, Gajahmungkur, Tembalang, Genuk, Semarang Barat, dan Ngaliyan.
-              </p>
-              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;">
-                Rata-rata kepadatan <strong>4.757,9 jiwa/km²</strong>, CNR <strong>78,05 /100.000</strong>, dan Positivity Rate <strong>3,84%</strong>. Volume pemeriksaan terduga di Puskesmas sangat aktif (misalnya Semarang Barat 4.212 terduga dan Tembalang 4.014 terduga).
-              </p>
-            </div>
+              <article class="cluster-col cluster-col--mid">
+                <div class="cluster-col-top">
+                  <h4>Klaster 2: Kerawanan Sedang</h4>
+                  <span class="cluster-tag cluster-tag--mid">6 Kecamatan · Koridor Inti</span>
+                </div>
+                <p class="cluster-members"><strong>Wilayah:</strong> Semarang Selatan, Candisari, Pedurungan, Gayamsari, Semarang Utara, Semarang Tengah</p>
+                <p class="cluster-metrics tabular">Kepadatan <strong>10.651,8 /km²</strong> · CNR <strong>89,86 /100k</strong> (PR 5,02%)</p>
+                <p class="cluster-desc">
+                  Kawasan berpenduduk sangat padat namun dekat akses RS Pemerintah/Swasta dan BBKPM sehingga sebagian pasien langsung mengakses fasilitas rujukan.
+                </p>
+              </article>
 
-            <div class="cluster-panel tabular" style="padding:0.9rem 1.1rem;">
-              <strong>Evaluasi Silhouette Score K-Means:</strong>
-              <span style="display:block;font-size:0.84rem;color:var(--ink-muted);margin-top:0.25rem;">
-                k = 2 (0,4124) | <strong>k = 3 dipilih untuk tipologi 3 jenjang (0,3416)</strong> | k = 4 (0,3988) | k = 5 (0,3360).
-              </span>
+              <article class="cluster-col cluster-col--low">
+                <div class="cluster-col-top">
+                  <h4>Klaster 1: Kerawanan Rendah</h4>
+                  <span class="cluster-tag cluster-tag--low">7 Kecamatan · Terkendali</span>
+                </div>
+                <p class="cluster-members"><strong>Wilayah:</strong> Gunungpati, Banyumanik, Gajahmungkur, Tembalang, Genuk, Semarang Barat, Ngaliyan</p>
+                <p class="cluster-metrics tabular">Kepadatan <strong>4.757,9 /km²</strong> · CNR <strong>78,05 /100k</strong> (PR 3,84%)</p>
+                <p class="cluster-desc">
+                  Skrining terduga di Puskesmas berjalan aktif dan luas (Semarang Barat 4.212 terduga; Tembalang 4.014 terduga) dengan rasio positif relatif rendah.
+                </p>
+              </article>
             </div>
           </div>
-        </div>
-
-        <div class="limitation-box">
-          <h3>Batasan Ilmiah dan Validitas Ekologis</h3>
-          <p style="font-size:0.9rem;margin:0.4rem 0 0;color:var(--ink-muted);">
-            1) Data TBC tingkat kecamatan merepresentasikan 1.491 kasus (21,9%) yang tercatat di 39 Puskesmas, sedangkan 5.314 kasus (78,1%) di Rumah Sakit, BBKPM, dan Klinik tercatat sebagai agregat kota tanpa atribut domisili kecamatan pada Tabel 56. 2) Kajian ini adalah studi korelasi ekologis agregat kecamatan sehingga tidak mengklaim hubungan kausal tingkat individu dan tidak mengklaim autokorelasi spasial (<em>hotspot</em> Moran's I / Getis-Ord Gi*).
-          </p>
         </div>
       </div>
     </section>
@@ -454,75 +455,77 @@
             <span class="section-num">06</span>
             <span class="section-kicker">Tahapan Geoinformatika &amp; Formulasi Indikator</span>
           </div>
-          <h2>Alur Kerja Penelitian 6 Tahap dan Persamaan Kuantitatif</h2>
+          <h2>Alur Kerja Penelitian 6 Tahap</h2>
         </div>
 
-        <ol class="pipeline-list">
-          <li class="pipeline-step">
+        <ol class="flow-diagram" aria-label="Diagram alir 6 tahap penelitian">
+          <li class="flow-node">
             <span class="step-badge">Tahap 1</span>
             <h3>Pengumpulan Data</h3>
-            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.35rem 0 0;">
-              Ekstraksi luas wilayah (Tabel 1.1.1) dan penduduk pertengahan 2024 (Tabel 3.1.1) dari BPS serta data pelayanan TBC 39 Puskesmas (Tabel 56) dari Dinkes Kota Semarang.
-            </p>
+            <p>Ekstraksi luas wilayah (Tabel 1.1.1) &amp; penduduk 2024 (Tabel 3.1.1) dari BPS serta data TBC 39 Puskesmas dari Dinkes.</p>
           </li>
-          <li class="pipeline-step">
+          <li class="flow-arrow" aria-hidden="true"><span>→</span></li>
+          <li class="flow-node">
             <span class="step-badge">Tahap 2</span>
             <h3>Pra-pemrosesan</h3>
-            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.35rem 0 0;">
-              Agregasi kasus dan terduga dari 39 Puskesmas ke 16 unit kecamatan dengan penyeragaman kunci <code>NAMOBJ</code> serta perhitungan kepadatan, CNR, dan Positivity Rate.
-            </p>
+            <p>Agregasi kasus &amp; terduga 39 Puskesmas ke 16 kecamatan (<code>NAMOBJ</code>) serta hitung kepadatan, CNR, &amp; Positivity Rate.</p>
           </li>
-          <li class="pipeline-step">
+          <li class="flow-arrow" aria-hidden="true"><span>→</span></li>
+          <li class="flow-node">
             <span class="step-badge">Tahap 3</span>
             <h3>Pemetaan SIG (QGIS)</h3>
-            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.35rem 0 0;">
-              Penggabungan CSV bersih ke poligon batas kecamatan <code>EPSG:4326</code> pada QGIS 3.44.14, diikuti klasifikasi koroplet 5 kelas <em>Natural Breaks (Jenks)</em>.
-            </p>
+            <p>Join CSV ke poligon <code>EPSG:4326</code> di QGIS 3.44.14 dan klasifikasi koroplet 5 kelas <em>Natural Breaks</em>.</p>
           </li>
-          <li class="pipeline-step">
+          <li class="flow-arrow flow-arrow--break" aria-hidden="true"><span>↓</span></li>
+          <li class="flow-node">
             <span class="step-badge">Tahap 4</span>
             <h3>Analisis Kuantitatif</h3>
-            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.35rem 0 0;">
-              Pengujian korelasi bivariat Pearson (<em>r</em>) dan Spearman (<em>rho</em>) beserta standardisasi <em>Z-score</em> untuk klasterisasi K-Means 3 tingkat kerawanan.
-            </p>
+            <p>Uji korelasi bivariat Pearson (<em>r</em>) &amp; Spearman (<em>rho</em>) serta standardisasi <em>Z-score</em> untuk K-Means 3 klaster.</p>
           </li>
-          <li class="pipeline-step">
+          <li class="flow-arrow" aria-hidden="true"><span>→</span></li>
+          <li class="flow-node">
             <span class="step-badge">Tahap 5</span>
             <h3>Desain WebGIS</h3>
-            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.35rem 0 0;">
-              Perancangan 3 layer peta Leaflet di dalam Peta Indonesia OpenStreetMap dengan <em>hover/tap tooltip</em>, diagram pencar interaktif, dan repositori data terbuka.
-            </p>
+            <p>Integrasi 3 layer peta Leaflet dalam Peta Indonesia OpenStreetMap dengan <em>tooltip</em> otomatis &amp; diagram pencar.</p>
           </li>
-          <li class="pipeline-step">
+          <li class="flow-arrow" aria-hidden="true"><span>→</span></li>
+          <li class="flow-node">
             <span class="step-badge">Tahap 6</span>
-            <h3>Analisis dan Pembahasan</h3>
-            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.35rem 0 0;">
-              Interpretasi sebaran spasial, penjelasan mekanisme korelasi lemah (dilusi lahan pinggiran &amp; rujukan rumah sakit), serta penyusunan klaster prioritas skrining.
-            </p>
+            <h3>Analisis &amp; Pembahasan</h3>
+            <p>Interpretasi distribusi spasial, mekanisme korelasi lemah (dilusi pinggiran &amp; RS rujukan), dan prioritas skrining.</p>
           </li>
         </ol>
 
-        <div class="formula-grid">
-          <div class="formula-card">
-            <h3>1. Kepadatan Penduduk</h3>
-            <code class="formula-math">KP_i = P_i / L_i</code>
-            <p style="font-size:0.85rem;color:var(--ink-muted);margin:0;">
-              Rasio jumlah penduduk kecamatan ke-<em>i</em> tahun 2024 (<em>P_i</em>, jiwa) terhadap luas wilayah administratif kecamatan (<em>L_i</em>, km²).
-            </p>
+        <div class="formula-section" aria-labelledby="headingRumus">
+          <div class="formula-section-head">
+            <span class="section-kicker">Formulasi Matematis Indikator Spasial</span>
+            <h3 id="headingRumus">Persamaan Kuantitatif Penelitian</h3>
           </div>
-          <div class="formula-card">
-            <h3>2. Case Notification Rate (CNR)</h3>
-            <code class="formula-math">CNR_i = (K_i / P_i) × 100.000</code>
-            <p style="font-size:0.85rem;color:var(--ink-muted);margin:0;">
-              Jumlah seluruh kasus TBC tercatat di Puskesmas kecamatan ke-<em>i</em> (<em>K_i</em>) dibagi populasi kecamatan dikalikan konstanta 100.000 penduduk.
-            </p>
-          </div>
-          <div class="formula-card">
-            <h3>3. Positivity Rate &amp; Pearson r</h3>
-            <code class="formula-math">PR_i = (K_i / T_i) × 100%</code>
-            <p style="font-size:0.85rem;color:var(--ink-muted);margin:0;">
-              Persentase kasus positif (<em>K_i</em>) dari total orang terduga TBC yang dilayani Puskesmas (<em>T_i</em>), diuji secara bivariat menggunakan korelasi linier Pearson dan non-parametrik Spearman.
-            </p>
+
+          <div class="formula-list">
+            <div class="formula-item">
+              <div class="formula-meta">
+                <h4>1. Kepadatan Penduduk</h4>
+                <p>Rasio jumlah penduduk kecamatan ke-<em>i</em> tahun 2024 (<em>P<sub>i</sub></em>, jiwa) terhadap luas wilayah administratifnya (<em>L<sub>i</sub></em>, km²).</p>
+              </div>
+              <code class="formula-math">KP<sub>i</sub> = P<sub>i</sub> / L<sub>i</sub></code>
+            </div>
+
+            <div class="formula-item">
+              <div class="formula-meta">
+                <h4>2. Case Notification Rate (CNR)</h4>
+                <p>Jumlah kasus TBC tercatat Puskesmas kecamatan ke-<em>i</em> (<em>K<sub>i</sub></em>) per 100.000 penduduk untuk menormalisasi perbedaan ukuran populasi.</p>
+              </div>
+              <code class="formula-math">CNR<sub>i</sub> = (K<sub>i</sub> / P<sub>i</sub>) × 100.000</code>
+            </div>
+
+            <div class="formula-item">
+              <div class="formula-meta">
+                <h4>3. Positivity Rate &amp; Korelasi Pearson (r)</h4>
+                <p>Persentase kasus positif (<em>K<sub>i</sub></em>) dari seluruh orang terduga TBC yang diperiksa (<em>T<sub>i</sub></em>), disertai uji korelasi linier bivariat antarvariabel.</p>
+              </div>
+              <code class="formula-math">PR<sub>i</sub> = (K<sub>i</sub> / T<sub>i</sub>) × 100% &nbsp;|&nbsp; r = Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ) / √[Σ(x<sub>i</sub> − x̄)² Σ(y<sub>i</sub> − ȳ)²]</code>
+            </div>
           </div>
         </div>
       </div>
@@ -536,44 +539,23 @@
             <span class="section-num">07</span>
             <span class="section-kicker">Identitas Penulis</span>
           </div>
-          <h2>Tim Peneliti Universitas PGRI Semarang</h2>
+          <h2>Tim Peneliti</h2>
         </div>
 
-        <div class="team-roster">
-          <article class="author-card">
-            <div class="author-monogram" aria-hidden="true">MA</div>
-            <div>
-              <h3>Muhammad Akbar Ramadhan</h3>
-              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.25rem 0 0;">
-                Penulis Pertama &amp; Korespondensi. Pengolahan SIG, pengembangan aplikasi WebGIS, dan analisis statistik spasial.
-              </p>
-            </div>
-          </article>
-
-          <article class="author-card">
-            <div class="author-monogram" aria-hidden="true">BA</div>
-            <div>
-              <h3>Bambang Agus Herlambang</h3>
-              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.25rem 0 0;">
-                Penulis Kedua. Supervisi metodologi Sistem Informasi Geografis, validasi model spasial, dan telaah substansi ilmiah.
-              </p>
-            </div>
-          </article>
-
-          <article class="author-card">
-            <div class="author-monogram" aria-hidden="true">AK</div>
-            <div>
-              <h3>Ahmad Khoirul Anam</h3>
-              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0.25rem 0 0;">
-                Penulis Ketiga. Verifikasi integrasi basis data atribut, pengujian antarmuka pemetaan web, dan penyuntingan naskah.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <div class="affiliation-banner">
-          <strong>Afiliasi Institusi:</strong> Program Studi Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang, Jl. Sidodadi Timur No. 24, Karangtempel, Kec. Semarang Tim., Kota Semarang, Jawa Tengah 50232.
-        </div>
+        <ul class="team-names-list" aria-label="Daftar nama peneliti">
+          <li class="author-name-item">
+            <span class="author-index tabular">01</span>
+            <span class="author-fullname">Muhammad Akbar Ramadhan</span>
+          </li>
+          <li class="author-name-item">
+            <span class="author-index tabular">02</span>
+            <span class="author-fullname">Bambang Agus Herlambang</span>
+          </li>
+          <li class="author-name-item">
+            <span class="author-index tabular">03</span>
+            <span class="author-fullname">Ahmad Khoirul Anam</span>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -590,7 +572,7 @@
 
         <div class="contact-grid">
           <div class="contact-card">
-            <h3>Alamat Surat Elektronik &amp; Kampus</h3>
+            <h3>Korespondensi Surat Elektronik</h3>
             <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:0.4rem;">
               Untuk verifikasi tabel mentah, replikasi proyek QGIS, atau diskusi akademik mengenai pemetaan kerawanan TBC Kota Semarang 2024:
             </p>
@@ -599,10 +581,6 @@
               <dd>Muhammad Akbar Ramadhan</dd>
               <dt>Email Resmi</dt>
               <dd><a href="mailto:maxakbar19@gmail.com" style="color:var(--ink);">maxakbar19@gmail.com</a></dd>
-              <dt>Program Studi</dt>
-              <dd>Informatika, FTI UPGRIS</dd>
-              <dt>Lokasi</dt>
-              <dd>Semarang Timur, Kota Semarang 50232</dd>
             </dl>
             <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
               <button type="button" id="copyEmailBtn" class="btn btn--secondary">Salin alamat email</button>
@@ -658,7 +636,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Atlas Spasial TBC Kota Semarang 2024</strong>. Program Studi Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang.
+        <strong>Atlas Spasial TBC Kota Semarang 2024</strong>.
       </div>
       <div>
         Sumber data: BPS Kota Semarang (2025) &amp; Dinas Kesehatan Kota Semarang (2025).

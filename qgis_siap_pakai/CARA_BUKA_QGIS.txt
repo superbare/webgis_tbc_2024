@@ -1,0 +1,12 @@
+PANDUAN SINGKAT QGIS 3.44 SOLOTHURN (SIAP PAKAI)
+================================================
+1. Buka aplikasi QGIS 3.44 Solothurn.
+2. Klik ganda file: WebGIS_TBC_Semarang_2024_SiapPakai.qgz
+   (atau Project -> Open dari folder qgis_siap_pakai/).
+3. Seluruh data sudah ter-join di Semarang_TBC_2024.shp menggunakan path relatif.
+4. Terdapat 3 layer tematik siap pakai + peta dasar OpenStreetMap Indonesia:
+   - 1. CNR TBC (/100.000)
+   - 2. Kepadatan Penduduk (jiwa/km2)
+   - 3. Positivity Rate TBC (%)
+5. Untuk memunculkan rincian kecamatan saat kursor diarahkan ke poligon,
+   pastikan menu View -> Show Map Tips aktif (ikon balon info di toolbar).
